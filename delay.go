@@ -30,9 +30,7 @@ func (d *delay) Set(t time.Duration) time.Duration {
 }
 
 func (d *delay) Wait() {
-	d.l.RLock()
-	defer d.l.RUnlock()
-	time.Sleep(d.generator.NextWaitTime(d.t))
+	time.Sleep(d.NextWaitTime())
 }
 
 func (d *delay) NextWaitTime() time.Duration {
